@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="pt-pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Câmara Federal: A Pescaria da Janela 2026</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Rajdhani:wght@500;700&display=swap');
+
+        :root {
+            --jamildo-orange: #f83d03;
+            --jamildo-blue: #024796;
+            --sea-dark: #011a3a;
+            --net-color: rgba(255, 255, 255, 0.08);
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            background-color: #000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        /* Contentor Rígido 600x600 */
+        #embed-container {
+            width: 600px;
+            height: 600px;
+            position: relative;
+            background-color: var(--sea-dark);
+            background-image: 
+                radial-gradient(circle at 50% 10%, rgba(2, 71, 150, 0.5) 0%, transparent 60%),
+                url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCIgdmlld0JveD0iMCAwIDQwIDQwIj48ZyBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxnIGZpbGw9IiNmZmYiIGZpbGwtb3BhY2l0eT0iMC4wNSI+PHBhdGggZD0iTTAgMGg0MHY0MEgwVjB6bTIwIDIwaDIwdjIwSDIWMjB6TTAgMjBoMjB2MjBIMFYyMHoyMCAwaDIwdjIwSDIwVjB6Ii8+PC9nPjwvZz48L3N2Zz4=');
+            border: 4px solid #111;
+            overflow: hidden;
+            font-family: 'Rajdhani', sans-serif;
+            color: white;
+            box-shadow: 0 0 50px rgba(0,0,0,0.8);
+        }
+
+        /* Efeito de Ondas */
+        .waves {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0; left: 0;
+            background: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4MDAiIGhlaWdodD0iMjAwIiB2aWV3Qm94PSIwIDAgODAwIDIwMCI+PHBhdGggZmlsbD0iIzAyNDc5NiIgZmlsbC1vcGFjaXR5PSIwLjMiIGQ9Ik0wLDY0TDQwLDczLjNDODAsODIuNiwxNjAsMTAxLDI0MCwxMDYuN0MzMjAsMTEyLDQwMCwxMDcsNDgwLDk2QzU2MCw4NSw2NDAsNjksNzIwLDYzLjNMODAwLDU4TDAwLDYwMEwwMCw2MDBMNDAsNjAwQzgwLDYwMCwxNjAsNjAwLDI0MCw2MDBDMzIwLDYwMCw0MDAsNjAwLDQ4MCw2MDBDNTYwLDYwMCw2NDAsNjAwLDcyMCw2MDBMODAwLDYwMEwwLDYwMFY2NFoiLz48L3N2Zz4=') repeat-x;
+            background-position: 0 250px;
+            animation: waveMove 15s linear infinite;
+            pointer-events: none;
+            opacity: 0.5;
+        }
+
+        @keyframes waveMove {
+            from { background-position-x: 0; }
+            to { background-position-x: 800px; }
+        }
+
+        header {
+            height: 60px;
+            background: rgba(0,0,0,0.6);
+            backdrop-filter: blur(8px);
+            border-bottom: 2px solid var(--jamildo-orange);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 15px;
+            position: relative;
+            z-index: 100;
+        }
+
+        /* Barra de Estatísticas Reestruturada (Horizontal) */
+        #round-stats {
+            height: 45px;
+            background: rgba(0,0,0,0.4);
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            padding: 0 10px;
+            position: relative;
+            z-index: 90;
+        }
+
+        .stat-block {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .stat-label { color: #888; }
+        .stat-value { font-weight: 700; font-family: 'Orbitron', sans-serif; }
+
+        #playfield {
+            position: absolute;
+            top: 105px; /* header (60) + stats (45) */
+            left: 0;
+            width: 100%;
+            height: 415px; 
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+            padding: 12px;
+            overflow-y: auto;
+            align-content: start;
+        }
+
+        /* Redes de Pesca (Partidos) */
+        .fishing-net {
+            background: var(--net-color);
+            border: 1px solid rgba(255,255,255,0.05);
+            border-radius: 4px;
+            min-height: 95px;
+            position: relative;
+            padding: 20px 5px 5px 5px;
+            transition: all 0.3s;
+        }
+
+        .fishing-net::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-image: radial-gradient(circle, rgba(255,255,255,0.03) 1px, transparent 1px);
+            background-size: 8px 8px;
+            pointer-events: none;
+        }
+
+        .fishing-net.highlight {
+            border-color: var(--jamildo-orange);
+            background: rgba(248, 61, 3, 0.15);
+            box-shadow: inset 0 0 10px rgba(248, 61, 3, 0.2);
+        }
+
+        .party-tag {
+            position: absolute;
+            top: 4px;
+            left: 6px;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 9px;
+            font-weight: 700;
+            color: var(--jamildo-orange);
+            z-index: 5;
+            text-shadow: 0 0 5px rgba(0,0,0,0.8);
+        }
+
+        /* Fichas-Peixe (Deputados) */
+        .deputy-fish {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            border: 1.5px solid white;
+            position: absolute;
+            background-color: #222;
+            background-size: cover;
+            background-position: top center;
+            cursor: pointer;
+            box-shadow: 0 3px 6px rgba(0,0,0,0.6);
+            transition: all 0.7s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            z-index: 10;
+        }
+
+        .deputy-fish:hover {
+            z-index: 200;
+            transform: scale(2.8) translateY(-8px);
+            border-color: var(--jamildo-orange);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.8);
+        }
+
+        footer {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 80px;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+        }
+
+        .toggle-btn {
+            background-color: #1a1a1a;
+            border: 2px solid var(--jamildo-blue);
+            color: #fff;
+            padding: 12px 30px;
+            border-radius: 30px;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 11px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.4s;
+            letter-spacing: 1px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.4);
+        }
+
+        .toggle-btn.active {
+            background-color: var(--jamildo-orange);
+            border-color: #fff;
+            transform: scale(1.05);
+            box-shadow: 0 0 20px rgba(248, 61, 3, 0.4);
+        }
+
+        #fish-info {
+            position: absolute;
+            background: rgba(0,0,0,0.95);
+            border-left: 3px solid var(--jamildo-orange);
+            padding: 10px;
+            pointer-events: none;
+            display: none;
+            z-index: 300;
+            font-size: 11px;
+            box-shadow: 5px 5px 15px rgba(0,0,0,0.5);
+        }
+
+        #playfield::-webkit-scrollbar { display: none; }
+        #playfield { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body>
+
+<div id="embed-container">
+    <div class="waves"></div>
+
+    <header>
+        <img src="https://jamildo.com/media/uploads/brancologojamildo_6xe6mA0.png" alt="JAMILDO" class="h-8">
+        <div class="text-right">
+            <div class="font-bold text-xs uppercase tracking-tighter">Câmara Federal</div>
+            <div class="text-[9px] text-orange-400 font-mono">Pernambuco</div>
+        </div>
+    </header>
+
+    <!-- Menu de Estatísticas Horizontal (Não sobrepõe os quadrados) -->
+    <div id="round-stats">
+        <div class="stat-block">
+            <span class="stat-label">Trocas:</span>
+            <span id="stat-moves" class="stat-value text-white">07</span>
+        </div>
+        <div class="stat-block">
+            <span class="stat-label">Ganho:</span>
+            <span id="stat-winner" class="stat-value text-green-400">---</span>
+        </div>
+        <div class="stat-block">
+            <span class="stat-label">Perda:</span>
+            <span id="stat-loser" class="stat-value text-red-500">---</span>
+        </div>
+    </div>
+
+    <div id="fish-info"></div>
+    
+    <div id="playfield"></div>
+    <div id="tokens-layer"></div>
+
+    <footer>
+        <button id="toggle-janela" class="toggle-btn">EXIBIR PÓS-JANELA</button>
+    </footer>
+</div>
+
+<script>
+    // Dados oficiais da Janela Partidária Federal 2026
+    const deputyData = [
+        { nome: "André Ferreira", era: "PL", esta: "PL" },
+        { nome: "Augusto Coutinho", era: "Republicanos", esta: "Republicanos" },
+        { nome: "Carlos Veras", era: "PT", esta: "PT" },
+        { nome: "Clarissa Tércio", era: "PP", esta: "PP" },
+        { nome: "Clodoaldo Magalhães", era: "PV", esta: "PV" },
+        { nome: "Coronel Meira", era: "PL", esta: "PL" },
+        { nome: "Eduardo da Fonte", era: "PP", esta: "PP" },
+        { nome: "Eriberto Medeiros", era: "PSB", esta: "PSB" },
+        { nome: "Felipe Carreras", era: "PSB", esta: "PSB" },
+        { nome: "Fernando Filho", era: "UB", esta: "UB" },
+        { nome: "Fernando Monteiro", era: "PSD", esta: "PSD" },
+        { nome: "Fernando Rodolfo", era: "PL", esta: "PRD" },
+        { nome: "Guilherme Uchoa", era: "PSB", esta: "PSD" },
+        { nome: "Iza Arruda", era: "MDB", esta: "MDB" },
+        { nome: "Lucas Ramos", era: "PSB", esta: "PSB" },
+        { nome: "Luciano Bivar", era: "UB", esta: "MDB" },
+        { nome: "Lula da Fonte", era: "PP", esta: "PP" },
+        { nome: "Maria Arraes", era: "Solidariedade", esta: "PSB" },
+        { nome: "Mendonça Filho", era: "UB", esta: "PL" },
+        { nome: "Pastor Eurico", era: "PL", esta: "PSDB" },
+        { nome: "Pedro Campos", era: "PSB", esta: "PSB" },
+        { nome: "Renildo Calheiros", era: "PCdoB", esta: "PCdoB" },
+        { nome: "Silvio Costa Filho", era: "Republicanos", esta: "Republicanos" },
+        { nome: "Túlio Gadelha", era: "Rede", esta: "PSD" },
+        { nome: "Waldemar Oliveira", era: "Avante", esta: "Avante" }
+    ];
+
+    // Mapeamento de ficheiros locais
+    const photoMap = {
+        "Eduardo da Fonte": "fotos_camara_pe/eduardo-da-fonte.jpg",
+        "Fernando Filho": "fotos_camara_pe/fernando-coelho-filho.jpg",
+        "Túlio Gadelha": "fotos_camara_pe/túlio-gadêlha.jpg",
+        "Pastor Eurico": "fotos_camara_pe/pastor-eurico.jpg",
+        "Augusto Coutinho": "fotos_camara_pe/augusto-coutinho.jpg",
+        "André Ferreira": "fotos_camara_pe/andré-ferreira.jpg",
+        "Silvio Costa Filho": "fotos_camara_pe/silvio-costa-filho.jpg",
+        "Carlos Veras": "fotos_camara_pe/carlos-veras.jpg",
+        "Fernando Rodolfo": "fotos_camara_pe/fernando-rodolfo.jpg",
+        "Lucas Ramos": "fotos_camara_pe/lucas-ramos.jpg",
+        "Eriberto Medeiros": "fotos_camara_pe/eriberto-medeiros.jpg",
+        "Guilherme Uchoa": "fotos_camara_pe/guilherme-uchoa.jpg",
+        "Clarissa Tércio": "fotos_camara_pe/clarissa-tércio.jpg",
+        "Coronel Meira": "fotos_camara_pe/coronel-meira.jpg",
+        "Pedro Campos": "fotos_camara_pe/pedro-campos.jpg",
+        "Maria Arraes": "fotos_camara_pe/maria-arraes.jpg",
+        "Lula da Fonte": "fotos_camara_pe/lula-da-fonte.jpg",
+        "Iza Arruda": "fotos_camara_pe/iza-arruda.jpg",
+        "Felipe Carreras": "fotos_camara_pe/felipe-carreras.jpg",
+        "Renildo Calheiros": "fotos_camara_pe/renildo-calheiros.jpg",
+        "Mendonça Filho": "fotos_camara_pe/mendonça-filho.jpg",
+        "Luciano Bivar": "fotos_camara_pe/luciano-bivar.jpg",
+        "Clodoaldo Magalhães": "fotos_camara_pe/clodoaldo-magalhães.jpg",
+        "Waldemar Oliveira": "fotos_camara_pe/waldemar-oliveira.jpg",
+        "Fernando Monteiro": "fotos_camara_pe/fernando-monteiro.jpg"
+    };
+
+    let isJanelaAtiva = false;
+    const parties = [...new Set(deputyData.flatMap(d => [d.era, d.esta]))].sort();
+
+    function init() {
+        renderNets();
+        renderFish();
+        updateGame(false);
+        calculateSummary();
+    }
+
+    function renderNets() {
+        const playfield = document.getElementById('playfield');
+        parties.forEach(p => {
+            const net = document.createElement('div');
+            net.className = 'fishing-net';
+            net.id = `net-${slugify(p)}`;
+            net.innerHTML = `<div class="party-tag">${p}</div>`;
+            playfield.appendChild(net);
+        });
+    }
+
+    function renderFish() {
+        const layer = document.getElementById('tokens-layer');
+        deputyData.forEach((d, i) => {
+            const fish = document.createElement('div');
+            fish.className = 'deputy-fish';
+            fish.id = `fish-${i}`;
+            const photoUrl = photoMap[d.nome] || `https://ui-avatars.com/api/?name=${encodeURIComponent(d.nome)}&background=222&color=fff&size=64`;
+            fish.style.backgroundImage = `url('${photoUrl}')`;
+            fish.setAttribute('onerror', `this.style.backgroundImage="url('https://ui-avatars.com/api/?name=${encodeURIComponent(d.nome)}&background=333&color=fff&size=64')"`);
+            fish.onmouseover = (e) => showTooltip(e, d);
+            fish.onmouseout = hideTooltip;
+            layer.appendChild(fish);
+        });
+    }
+
+    function updateGame(after) {
+        const counts = {};
+        const container = document.getElementById('playfield');
+        
+        // Reposicionamento suave
+        deputyData.forEach((d, i) => {
+            const currentParty = after ? d.esta : d.era;
+            const net = document.getElementById(`net-${slugify(currentParty)}`);
+            const fish = document.getElementById(`fish-${i}`);
+
+            if (!counts[currentParty]) counts[currentParty] = 0;
+            
+            const rect = net.getBoundingClientRect();
+            const containerRect = document.getElementById('embed-container').getBoundingClientRect();
+
+            const col = counts[currentParty] % 5; 
+            const row = Math.floor(counts[currentParty] / 5);
+            
+            const x = (rect.left - containerRect.left) + 6 + (col * 20);
+            const y = (rect.top - containerRect.top) + 24 + (row * 20);
+
+            if (after && d.era !== d.esta) {
+                // Animação de salto (pescaria)
+                fish.style.transition = 'all 0.3s ease-out';
+                fish.style.top = `${y - 40}px`;
+                setTimeout(() => {
+                    fish.style.transition = 'all 0.7s cubic-bezier(0.175, 0.885, 0.32, 1.275)';
+                    fish.style.left = `${x}px`;
+                    fish.style.top = `${y}px`;
+                    net.classList.add('highlight');
+                    setTimeout(() => net.classList.remove('highlight'), 600);
+                }, 300);
+            } else {
+                fish.style.transition = 'all 0.8s cubic-bezier(0.4, 0, 0.2, 1)';
+                fish.style.left = `${x}px`;
+                fish.style.top = `${y}px`;
+            }
+            counts[currentParty]++;
+        });
+    }
+
+    function calculateSummary() {
+        const balance = {};
+        let totalMoved = 0;
+        parties.forEach(p => balance[p] = 0);
+        deputyData.forEach(d => {
+            if (d.era !== d.esta) {
+                totalMoved++;
+                balance[d.era]--;
+                balance[d.esta]++;
+            }
+        });
+        let winner = { name: '---', val: -Infinity };
+        let loser = { name: '---', val: Infinity };
+        Object.entries(balance).forEach(([name, val]) => {
+            if (val > winner.val) winner = { name, val };
+            if (val < loser.val) loser = { name, val };
+        });
+        document.getElementById('stat-moves').innerText = totalMoved.toString().padStart(2, '0');
+        document.getElementById('stat-winner').innerText = winner.val > 0 ? `${winner.name} (+${winner.val})` : "---";
+        document.getElementById('stat-loser').innerText = loser.val < 0 ? `${loser.name} (${loser.val})` : "---";
+    }
+
+    function slugify(text) {
+        return text.toString().toLowerCase().trim()
+            .replace(/\s+/g, '-')
+            .replace(/[^\w\-]+/g, '')
+            .replace(/\-\-+/g, '-');
+    }
+
+    function showTooltip(e, deputy) {
+        const tt = document.getElementById('fish-info');
+        const containerRect = document.getElementById('embed-container').getBoundingClientRect();
+        tt.style.display = 'block';
+        tt.innerHTML = `<div class='font-bold text-white'>${deputy.nome}</div><div class='text-orange-500 mt-1'>${deputy.era} ➜ ${deputy.esta}</div>`;
+        let x = e.clientX - containerRect.left + 20;
+        let y = e.clientY - containerRect.top - 20;
+        if (x > 400) x -= 180;
+        tt.style.left = `${x}px`;
+        tt.style.top = `${y}px`;
+    }
+
+    function hideTooltip() {
+        document.getElementById('fish-info').style.display = 'none';
+    }
+
+    document.getElementById('toggle-janela').onclick = function() {
+        isJanelaAtiva = !isJanelaAtiva;
+        this.innerText = isJanelaAtiva ? "VOLTAR AO INÍCIO" : "EXIBIR PÓS-JANELA";
+        this.classList.toggle('active');
+        updateGame(isJanelaAtiva);
+    };
+
+    window.onload = init;
+</script>
+
+</body>
+</html>
